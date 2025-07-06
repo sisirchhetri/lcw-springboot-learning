@@ -1,6 +1,8 @@
 package com.elearn.app.dtos;
 
 import java.util.Date;
+import java.util.HashSet;
+import java.util.Set;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -36,4 +38,6 @@ public class UserDto {
 	private String profilePath;
 	
 	private String recentOTP;
+	
+	private Set<RoleDto> roles = new HashSet<>(); 
 }

@@ -6,6 +6,7 @@ import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authorization.AuthorizationDeniedException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -41,6 +42,17 @@ public class GlobalExceptionHandler {
 		  });
 		  ;
 		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorMap);
+	}
+	
+	
+	@ExceptionHandler(AuthorizationDeniedException.class)//If exception generated from controller level
+	public ResponseEntity<CustomMessage> handleAuthorizationDeniedException(AuthorizationDeniedException ex){
+		
+		CustomMessage msg = new CustomMessage();
+		msg.setMessage(ex.getMessage());
+		msg.setSuccess(false);
+		
+		return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(msg);
 	}
 
 }

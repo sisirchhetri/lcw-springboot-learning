@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.elearn.app.config.security.JwtUtil;
 import com.elearn.app.entities.Course;
 import com.elearn.app.repositories.CategoryRepo;
 import com.elearn.app.services.CategoryService;
@@ -45,4 +46,18 @@ class StartLearnAppApplicationTests {
 		System.out.println("Test Done : testRelation");
 	}
 
+	
+	@Autowired
+	private JwtUtil util;
+	@Test
+	public void testJwt() {
+		System.out.println("Testing jwt");
+		
+		String token = util.generateToken("Ram Sharma");
+		System.out.println(token);
+		
+		System.out.println(util.validateToken(token, "Ram Sharma"));
+		System.out.println(util.extractUsername(token));
+	}
+	
 }

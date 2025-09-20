@@ -44,7 +44,7 @@ public class GlobalExceptionHandler {
 		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorMap);
 	}
 	
-	
+	//Exception invoked via Controller use @pre/annotations
 	@ExceptionHandler(AuthorizationDeniedException.class)//If exception generated from controller level
 	public ResponseEntity<CustomMessage> handleAuthorizationDeniedException(AuthorizationDeniedException ex){
 		

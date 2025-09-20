@@ -28,6 +28,10 @@ import com.elearn.app.exceptions.CustomMessage;
 import com.elearn.app.services.CourseService;
 import com.elearn.app.services.FileService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -45,7 +49,10 @@ public class CourseController {
 		this.fileService = fileService;
 	}
 
-
+	
+	@Operation(summary = "Create New Course", description = "Pass course info. to create a new course")
+	@ApiResponse(responseCode = "201", description = "Course Created Success")
+	@ApiResponse(responseCode = "501", description = "Internal Server Error")
 	@PostMapping
 	public ResponseEntity<CourseDto> create(@RequestBody CourseDto courseDto ) {
 		
@@ -80,9 +87,11 @@ public class CourseController {
 		return  ResponseEntity.ok(courseService.get(courseId));
 	}
 	
-	
+	@Operation(summary = "Update Course", description = "Pass course information to update existing course.")
 	@PutMapping(value = "{courseId}")
-	public ResponseEntity<CourseDto> update(@RequestBody CourseDto courseDto, @PathVariable String courseId) {
+	public ResponseEntity<CourseDto> update(
+			@Parameter(description = "Course Id to be passed ")
+			@RequestBody CourseDto courseDto, @PathVariable String courseId) {
 		
 		return ResponseEntity.ok(courseService.update(courseDto, courseId));
 	}

@@ -21,8 +21,11 @@ import com.elearn.app.dtos.CustomPageResponseDto;
 import com.elearn.app.exceptions.CustomMessage;
 import com.elearn.app.services.CategoryService;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.security.SecurityScheme;
 import jakarta.validation.Valid;
 
+@SecurityRequirement(name = "jwtScheme")
 @RestController
 @RequestMapping("/api/v1/categories")
 public class CategoryController {

@@ -13,10 +13,15 @@ import org.springframework.security.core.userdetails.UserDetails;
 import com.elearn.app.entities.Role;
 import com.elearn.app.entities.User;
 
+import lombok.Getter;
+
+@Getter
 public class CustomUserDetails implements UserDetails {
 
 	
 	private User user;
+	
+	
 
 	public CustomUserDetails(User user) {
 		this.user = user;
